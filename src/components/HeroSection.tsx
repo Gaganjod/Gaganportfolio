@@ -1,0 +1,215 @@
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
+import { SITE_METADATA } from "@/data/portfolio";
+import { useSmoothScroll } from "./SmoothScrollProvider";
+import { MagneticButton } from "./MagneticButton";
+import { GitHubIcon } from "./GitHubIcon";
+import { LinkedInIcon } from "./LinkedInIcon";
+import { HeroVisual } from "./HeroVisual";
+
+export function HeroSection() {
+  const { scrollTo } = useSmoothScroll();
+  const containerRef = useRef<HTMLElement>(null);
+  const visualWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !containerRef.current || !visualWrapRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.to(visualWrapRef.current, {
+        yPercent: 12,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="home"
+      data-section-id="home"
+      data-nav-target="home"
+      ref={containerRef}
+      className="relative min-h-[100svh] overflow-hidden bg-[#0e0e0d] text-[#f5f3ee] flex flex-col justify-between pt-28 pb-10 px-5 sm:px-10 lg:px-14"
+    >
+      {/* Subtle architectural hairline coordinate grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #f5f3ee 1px, transparent 1px), linear-gradient(to bottom, #f5f3ee 1px, transparent 1px)",
+          backgroundSize: "96px 96px",
+        }}
+      />
+
+      {/* Right / Background 3D Sculptural Stage (No portrait photo) */}
+      <div
+        ref={visualWrapRef}
+        className="relative mx-auto mt-3 h-[340px] w-full max-w-[520px] sm:h-[420px] lg:pointer-events-auto lg:absolute lg:right-[2%] lg:top-[10%] lg:mt-0 lg:h-[80%] lg:w-[48%] lg:max-w-none"
+      >
+        <HeroVisual />
+      </div>
+
+      {/* Top Editorial Metadata Strip */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px]">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center justify-between gap-4 border-b border-[#f5f3ee]/12 pb-5"
+        >
+          <div className="flex items-center gap-3">
+            <span className="h-2 w-2 rounded-full bg-[#1f5eff]" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#f5f3ee]/85">
+              {SITE_METADATA.heroIntro}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#9b9890]">
+            <span>{SITE_METADATA.roleUpper}</span>
+            <span className="hidden sm:inline text-[#f5f3ee]/25">/</span>
+            <span className="hidden sm:inline">{SITE_METADATA.locationUpper}</span>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Monumental Display Composition */}
+      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] py-8 lg:py-12">
+        <div className="max-w-[700px] xl:max-w-[760px]">
+          <h1 className="font-display font-extrabold uppercase tracking-[-0.045em] leading-[0.87] text-[#f5f3ee]">
+            <span className="block overflow-hidden">
+              <motion.span
+                initial={{ y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                className="block text-[clamp(3.6rem,9.6vw,8.8rem)]"
+              >
+                {SITE_METADATA.firstName}
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden">
+              <motion.span
+                initial={{ y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-1 flex flex-wrap items-baseline gap-x-5 text-[clamp(2.4rem,6.2vw,5.8rem)]"
+              >
+                <span>SOFTWARE</span>
+                <span className="font-serif text-[clamp(1.6rem,3.4vw,3.1rem)] font-normal italic tracking-normal text-[#1f5eff] lowercase">
+                  — engineer
+                </span>
+              </motion.span>
+            </span>
+          </h1>
+
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-7 flex flex-col gap-7 lg:mt-9 lg:max-w-[580px]"
+          >
+            <p className="text-base leading-relaxed text-[#f5f3ee]/82 sm:text-lg">
+              {SITE_METADATA.heroSupporting}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5">
+              <MagneticButton
+                href="#projects"
+                onClick={() => scrollTo("#projects")}
+                cursorLabel="PROJECTS"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#f5f3ee] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#141413] transition-colors duration-300 hover:bg-[#1f5eff] hover:text-[#f5f3ee]"
+              >
+                <span>Explore my builds</span>
+                <ArrowDownRight className="h-4 w-4" />
+              </MagneticButton>
+
+              <MagneticButton
+                href="#about"
+                onClick={() => scrollTo("#about")}
+                cursorLabel="PROFILE"
+                className="inline-flex items-center gap-2 rounded-full border border-[#f5f3ee]/25 px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-[#f5f3ee] transition-colors duration-300 hover:border-[#f5f3ee] hover:bg-[#f5f3ee]/10"
+              >
+                <span>About me</span>
+              </MagneticButton>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom Editorial Utility Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.68, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-[#f5f3ee]/12 pt-5"
+      >
+        <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+          <MagneticButton
+            href={SITE_METADATA.resumePath}
+            download="Gagan-Resume.pdf"
+            cursorLabel="RESUME"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#f5f3ee]/85 transition-colors hover:text-[#1f5eff]"
+          >
+            <Download className="h-3.5 w-3.5 text-[#1f5eff]" />
+            <span>Download resume</span>
+          </MagneticButton>
+
+          <span className="hidden h-3.5 w-[1px] bg-[#f5f3ee]/20 sm:inline-block" />
+
+          <MagneticButton
+            href={SITE_METADATA.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            ariaLabel="GitHub Profile"
+            cursorLabel="GITHUB"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#f5f3ee]/85 transition-colors hover:text-[#1f5eff]"
+          >
+            <GitHubIcon className="h-3.5 w-3.5 text-[#1f5eff]" />
+            <span>GitHub</span>
+            <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+          </MagneticButton>
+
+          <span className="hidden h-3.5 w-[1px] bg-[#f5f3ee]/20 sm:inline-block" />
+
+          <MagneticButton
+            href={SITE_METADATA.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            ariaLabel="LinkedIn Profile"
+            cursorLabel="LINKEDIN"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#f5f3ee]/85 transition-colors hover:text-[#1f5eff]"
+          >
+            <LinkedInIcon className="h-3.5 w-3.5 text-[#1f5eff]" />
+            <span>LinkedIn</span>
+            <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+          </MagneticButton>
+        </div>
+
+        <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9b9890]">
+          <span className="sm:hidden">{SITE_METADATA.locationUpper}</span>
+          <button
+            type="button"
+            onClick={() => scrollTo("#about")}
+            className="group inline-flex items-center gap-2 text-[#9b9890] transition-colors hover:text-[#f5f3ee]"
+          >
+            <span>Scroll to profile</span>
+            <span className="inline-block h-5 w-[1px] bg-[#1f5eff] transition-transform duration-300 group-hover:scale-y-125" />
+          </button>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
