@@ -10,22 +10,22 @@ async function generateResumePdf() {
   const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
   const fontRegular = await doc.embedFont(StandardFonts.Helvetica);
 
-  const charcoal = rgb(0.078, 0.078, 0.075);
-  const muted = rgb(0.43, 0.42, 0.4);
-  const cobalt = rgb(0.122, 0.369, 1);
-  const hairline = rgb(0.84, 0.82, 0.78);
+  const ink = rgb(0.11, 0.12, 0.14);
+  const muted = rgb(0.28, 0.31, 0.36);
+  const accentBlue = rgb(0.118, 0.345, 0.78);
+  const hairline = rgb(0.76, 0.8, 0.86);
 
   page.drawRectangle({
     x: 0,
     y: 0,
     width,
     height,
-    color: rgb(0.992, 0.99, 0.985),
+    color: rgb(1, 1, 1),
   });
 
-  const margin = 42;
+  const margin = 36;
   const contentWidth = width - margin * 2;
-  let y = height - 42;
+  let y = height - 38;
 
   const drawRule = (yPos) => {
     page.drawLine({
@@ -53,57 +53,195 @@ async function generateResumePdf() {
     return lines;
   };
 
+  const drawRightText = (text, yPos, size, font = fontRegular, color = ink) => {
+    const textWidth = font.widthOfTextAtSize(text, size);
+    page.drawText(text, {
+      x: width - margin - textWidth,
+      y: yPos,
+      size,
+      font,
+      color,
+    });
+  };
+
   const drawSectionHeading = (title) => {
-    y -= 7;
+    y -= 9;
     page.drawText(title, {
       x: margin,
       y,
-      size: 9.2,
+      size: 10.2,
       font: fontBold,
-      color: cobalt,
+      color: accentBlue,
     });
     y -= 5;
     drawRule(y);
-    y -= 11;
+    y -= 13;
+  };
+
+  const drawRichBullet = (
+    boldPrefix,
+    restText,
+    { fontSize = 9.0, lineHeight = 11.6, prefixColor = accentBlue } = {}
+  ) => {
+    const bulletChar = "\u2022 ";
+    const bulletW = fontBold.widthOfTextAtSize(bulletChar, fontSize);
+    page.drawText(bulletChar, {
+      x: margin + 4,
+      y,
+      size: fontSize,
+      font: fontBold,
+      color: accentBlue,
+    });
+
+    const startX = margin + 4 + bulletW;
+    const maxW = contentWidth - 4 - bulletW;
+
+    if (boldPrefix) {
+      page.drawText(boldPrefix, {
+        x: startX,
+        y,
+        size: fontSize,
+        font: fontBold,
+        color: prefixColor,
+      });
+      const bpW = fontBold.widthOfTextAtSize(boldPrefix, fontSize) + 4;
+      const firstMaxW = maxW - bpW;
+      const words = restText.split(/\s+/);
+      let firstLine = "";
+      let idx = 0;
+      while (idx < words.length) {
+        const cand = firstLine ? `${firstLine} ${words[idx]}` : words[idx];
+        if (fontRegular.widthOfTextAtSize(cand, fontSize) <= firstMaxW) {
+          firstLine = cand;
+          idx++;
+        } else {
+          break;
+        }
+      }
+      if (firstLine) {
+        page.drawText(firstLine, {
+          x: startX + bpW,
+          y,
+          size: fontSize,
+          font: fontRegular,
+          color: ink,
+        });
+      }
+      y -= lineHeight;
+
+      const remaining = words.slice(idx).join(" ");
+      if (remaining) {
+        for (const line of wrapText(remaining, fontRegular, fontSize, maxW)) {
+          page.drawText(line, {
+            x: startX,
+            y,
+            size: fontSize,
+            font: fontRegular,
+            color: ink,
+          });
+          y -= lineHeight;
+        }
+      }
+    } else {
+      for (const line of wrapText(restText, fontRegular, fontSize, maxW)) {
+        page.drawText(line, {
+          x: startX,
+          y,
+          size: fontSize,
+          font: fontRegular,
+          color: ink,
+        });
+        y -= lineHeight;
+      }
+    }
   };
 
   // Header
-  page.drawText("GAGAN", {
+  page.drawText("Gagan", {
     x: margin,
     y,
     size: 22,
     font: fontBold,
-    color: charcoal,
+    color: accentBlue,
   });
 
-  y -= 15;
-  page.drawText(
-    "LinkedIn: linkedin.com/in/gagan   |   GitHub: github.com/Gagan",
-    {
-      x: margin,
-      y,
-      size: 8.6,
-      font: fontRegular,
-      color: charcoal,
-    }
-  );
-  y -= 12;
-  page.drawText(
-    "Email: gaganchaudhary.s2005@gmail.com   |   Mobile: +91 8979228704",
-    {
-      x: margin,
-      y,
-      size: 8.6,
-      font: fontRegular,
-      color: charcoal,
-    }
-  );
+  y -= 16;
+  page.drawText("LinkedIn: ", {
+    x: margin,
+    y,
+    size: 9.0,
+    font: fontBold,
+    color: ink,
+  });
+  const liLabelW = fontBold.widthOfTextAtSize("LinkedIn: ", 9.0);
+  page.drawText("linkedin.com/in/gagan", {
+    x: margin + liLabelW,
+    y,
+    size: 9.0,
+    font: fontRegular,
+    color: accentBlue,
+  });
 
-  y -= 10;
-  drawRule(y);
+  const emailText = "gaganchaudhary.s2005@gmail.com";
+  const emailLabel = "Email: ";
+  const emailTotalW =
+    fontBold.widthOfTextAtSize(emailLabel, 9.0) +
+    fontRegular.widthOfTextAtSize(emailText, 9.0);
+  page.drawText(emailLabel, {
+    x: width - margin - emailTotalW,
+    y,
+    size: 9.0,
+    font: fontBold,
+    color: ink,
+  });
+  page.drawText(emailText, {
+    x: width - margin - fontRegular.widthOfTextAtSize(emailText, 9.0),
+    y,
+    size: 9.0,
+    font: fontRegular,
+    color: accentBlue,
+  });
+
+  y -= 12.5;
+  page.drawText("GitHub: ", {
+    x: margin,
+    y,
+    size: 9.0,
+    font: fontBold,
+    color: ink,
+  });
+  const ghLabelW = fontBold.widthOfTextAtSize("GitHub: ", 9.0);
+  page.drawText("github.com/Gagan", {
+    x: margin + ghLabelW,
+    y,
+    size: 9.0,
+    font: fontRegular,
+    color: accentBlue,
+  });
+
+  const mobileText = "+91 8979228704";
+  const mobileLabel = "Mobile: ";
+  const mobileTotalW =
+    fontBold.widthOfTextAtSize(mobileLabel, 9.0) +
+    fontRegular.widthOfTextAtSize(mobileText, 9.0);
+  page.drawText(mobileLabel, {
+    x: width - margin - mobileTotalW,
+    y,
+    size: 9.0,
+    font: fontBold,
+    color: ink,
+  });
+  page.drawText(mobileText, {
+    x: width - margin - fontRegular.widthOfTextAtSize(mobileText, 9.0),
+    y,
+    size: 9.0,
+    font: fontRegular,
+    color: ink,
+  });
+
   y -= 8;
 
-  // Skills
+  // SKILLS
   drawSectionHeading("SKILLS");
   const skills = [
     ["Languages:", "C++, JavaScript, C, SQL"],
@@ -126,101 +264,121 @@ async function generateResumePdf() {
   ];
 
   for (const [label, detail] of skills) {
-    page.drawText(label, { x: margin, y, size: 8.5, font: fontBold, color: charcoal });
-    const wrapped = wrapText(detail, fontRegular, 8.5, contentWidth - 95);
-    wrapped.forEach((line, idx) => {
-      page.drawText(line, {
-        x: margin + 95,
-        y: y - idx * 10.5,
-        size: 8.5,
-        font: fontRegular,
-        color: charcoal,
-      });
+    drawRichBullet(label, detail, {
+      fontSize: 9.0,
+      lineHeight: 11.8,
+      prefixColor: accentBlue,
     });
-    y -= wrapped.length * 10.5 + 3;
   }
 
-  // Internship
+  // INTERNSHIP
   drawSectionHeading("INTERNSHIP");
   page.drawText("Vyloo Technologies Pvt. Ltd  |  Certificate", {
     x: margin,
     y,
-    size: 9.4,
+    size: 9.6,
     font: fontBold,
-    color: charcoal,
+    color: accentBlue,
   });
-  const internPeriod = "Jun 2025 - Jul 2025";
-  page.drawText(internPeriod, {
-    x: width - margin - fontRegular.widthOfTextAtSize(internPeriod, 8.4),
-    y,
-    size: 8.4,
-    font: fontRegular,
-    color: muted,
-  });
-  y -= 11;
+  drawRightText("Jun 2025 \u2013 Jul 2025", y, 9.0, fontRegular, ink);
+  y -= 13;
 
   const internBullets = [
-    "Worked on real-time development modules as part of the software engineering team.",
-    "Demonstrated strong understanding of software development fundamentals and clean coding practices.",
-    "Contributed to backend logic, debugging, and improving the performance of assigned modules.",
-    "Delivered assigned tasks within deadlines while maintaining high coding standards and accuracy. Strengthened skills in C++, APIs, version control (Git), and problem-solving.",
-    "Tech: C++, JavaScript, Git, APIs, MySQL",
+    ["", "Worked on real-time development modules as part of the software engineering team."],
+    ["", "Demonstrated strong understanding of software development fundamentals and clean coding practices."],
+    ["", "Contributed to backend logic, debugging, and improving the performance of assigned modules."],
+    [
+      "",
+      "Delivered assigned tasks within deadlines while maintaining high coding standards and accuracy. Strengthened skills in C++, APIs, version control (Git), and problem-solving",
+    ],
+    ["Tech:", "C++, JavaScript, Git, APIs, MySQL"],
   ];
-  for (const pt of internBullets) {
-    for (const line of wrapText(`- ${pt}`, fontRegular, 8.4, contentWidth - 8)) {
-      page.drawText(line, { x: margin + 6, y, size: 8.4, font: fontRegular, color: charcoal });
-      y -= 10.4;
-    }
+  for (const [bp, pt] of internBullets) {
+    drawRichBullet(bp, pt, {
+      fontSize: 8.9,
+      lineHeight: 11.5,
+      prefixColor: ink,
+    });
   }
 
-  // Projects
+  // PROJECTS
   drawSectionHeading("PROJECTS");
-
   const projects = [
     {
-      title: "Portfolio Website  |  Project",
-      period: "Jul 2026 - Aug 2026",
+      title: "AUREVA  |  Project",
+      period: "Sep 2026 \u2013 Nov 2026",
       bullets: [
-        "Developed a fully responsive personal portfolio website using React.js with a Node.js and Express.js.",
-        "Designed dynamic UI sections including projects, skills, and contact form with smooth navigation and interactive elements.",
-        "Built RESTful APIs to handle contact form submissions and integrated MongoDB for data storage.",
-        "Implemented reusable React components and efficient state management for better performance.",
-        "Tech: React.js, Node.js, Express.js, MongoDB, HTML5, CSS3, JavaScript (ES6).",
+        [
+          "",
+          "Architected an editorial interior design platform and AI spatial studio using React 19, TypeScript, and Tailwind CSS.",
+        ],
+        [
+          "",
+          "Built an interactive AI Room Transformation Studio featuring custom photo uploads, Before/After comparison slider, and multi-stage concept synthesis saved to a persistent Atelier client dossier.",
+        ],
+        [
+          "",
+          "Implemented multi-facet archive search, material filtering, studio monographs, and consultation inquiry modals.",
+        ],
+        [
+          "",
+          "Choreographed smooth scrolling, page transitions, and responsive layouts with Framer Motion, GSAP, and Lenis.",
+        ],
+        [
+          "Tech:",
+          "React 19, TypeScript, Tailwind CSS v4, Framer Motion, GSAP, Lenis, React Router, Vite, Vercel.",
+        ],
       ],
     },
     {
       title: "Medical Emergency Portal  |  Project",
-      period: "May 2026 - Jun 2026",
+      period: "May 2026 \u2013 Jun 2026",
       bullets: [
-        "Architected a Full-Stack Healthcare Dispatch Platform using Next.js 15 and MongoDB, implementing JWT authentication and bcrypt password hashing.",
-        "Developed Geospatial REST APIs integrating Google Places API to locate nearby hospitals within a 5 km radius and enable emergency ambulance dispatch.",
-        "Engineered backend services for ambulance dispatch, appointment scheduling, digital medical records, and automated medication reminders.",
-        "Containerized and deployed applications using Docker, Docker Compose, AWS EC2, and Nginx, automating infrastructure with Terraform, Ansible, GitHub Actions CI/CD.",
-        "Tech: Next.js 15, Node.js, TypeScript, MongoDB, Mongoose, REST APIs, JWT, Google Places API, Docker, Docker Compose, AWS EC2, Terraform, Ansible, GitHub Actions, Nagios, Nginx.",
+        [
+          "",
+          "Architected a Full-Stack Healthcare Dispatch Platform using Next.js 15 and MongoDB, implementing JWT authentication and bcrypt password hashing.",
+        ],
+        [
+          "",
+          "Developed Geospatial REST APIs integrating Google Places API to locate nearby hospitals within a 5 km radius and enable emergency ambulance dispatch.",
+        ],
+        [
+          "",
+          "Engineered backend services for ambulance dispatch, appointment scheduling, digital medical records, and automated medication reminders.",
+        ],
+        [
+          "",
+          "Containerized and deployed applications using Docker, Docker Compose, AWS EC2, and Nginx, automating infrastructure with Terraform, Ansible, GitHub Actions CI/CD.",
+        ],
+        [
+          "Tech:",
+          "Next.js 15, Node.js, TypeScript, MongoDB, Mongoose, REST APIs, JWT, Google Places API, Docker, Docker Compose, AWS EC2, Terraform, Ansible, GitHub Actions, Nagios, Nginx.",
+        ],
       ],
     },
   ];
 
   for (const proj of projects) {
-    page.drawText(proj.title, { x: margin, y, size: 9.4, font: fontBold, color: charcoal });
-    page.drawText(proj.period, {
-      x: width - margin - fontRegular.widthOfTextAtSize(proj.period, 8.4),
+    page.drawText(proj.title, {
+      x: margin,
       y,
-      size: 8.4,
-      font: fontRegular,
-      color: muted,
+      size: 9.6,
+      font: fontBold,
+      color: accentBlue,
     });
-    y -= 11;
-    for (const pt of proj.bullets) {
-      for (const line of wrapText(`- ${pt}`, fontRegular, 8.3, contentWidth - 8)) {
-        page.drawText(line, { x: margin + 6, y, size: 8.3, font: fontRegular, color: charcoal });
-        y -= 10.2;
-      }
+    drawRightText(proj.period, y, 9.0, fontRegular, ink);
+    y -= 12.5;
+    for (const [bp, pt] of proj.bullets) {
+      drawRichBullet(bp, pt, {
+        fontSize: 8.85,
+        lineHeight: 11.4,
+        prefixColor: ink,
+      });
     }
     y -= 3;
   }
 
-  // Certificates
+  // CERTIFICATES
   drawSectionHeading("CERTIFICATES");
   const certs = [
     ["Oracle Data Platform 2025 Certified Foundations Associate  |  Certificate", "Jul 2026"],
@@ -229,18 +387,25 @@ async function generateResumePdf() {
     ["FreeCodeCamp-Responsive Web design  |  Certificate", "Oct 2023"],
   ];
   for (const [cTitle, cDate] of certs) {
-    page.drawText(`- ${cTitle}`, { x: margin + 4, y, size: 8.4, font: fontRegular, color: charcoal });
-    page.drawText(cDate, {
-      x: width - margin - fontRegular.widthOfTextAtSize(cDate, 8.3),
+    page.drawText("\u2022", {
+      x: margin + 4,
       y,
-      size: 8.3,
-      font: fontRegular,
-      color: muted,
+      size: 9.0,
+      font: fontBold,
+      color: accentBlue,
     });
-    y -= 11;
+    page.drawText(cTitle, {
+      x: margin + 14,
+      y,
+      size: 9.0,
+      font: fontBold,
+      color: ink,
+    });
+    drawRightText(cDate, y, 8.9, fontRegular, ink);
+    y -= 12.2;
   }
 
-  // Achievements
+  // ACHIEVEMENTS
   drawSectionHeading("ACHIEVEMENTS");
   const achs = [
     [
@@ -255,56 +420,92 @@ async function generateResumePdf() {
     ],
   ];
   for (const [aTitle, aDate, aDesc] of achs) {
-    page.drawText(`- ${aTitle}`, { x: margin + 4, y, size: 8.5, font: fontBold, color: charcoal });
-    page.drawText(aDate, {
-      x: width - margin - fontRegular.widthOfTextAtSize(aDate, 8.3),
+    page.drawText("\u2022", {
+      x: margin + 4,
       y,
-      size: 8.3,
-      font: fontRegular,
-      color: muted,
+      size: 9.0,
+      font: fontBold,
+      color: accentBlue,
     });
-    y -= 10.5;
-    page.drawText(`  ${aDesc}`, { x: margin + 8, y, size: 8.2, font: fontRegular, color: muted });
-    y -= 11.5;
+    page.drawText(aTitle, {
+      x: margin + 14,
+      y,
+      size: 9.1,
+      font: fontBold,
+      color: accentBlue,
+    });
+    drawRightText(aDate, y, 8.9, fontRegular, ink);
+    y -= 11.4;
+    page.drawText(aDesc, {
+      x: margin + 14,
+      y,
+      size: 8.85,
+      font: fontRegular,
+      color: ink,
+    });
+    y -= 12.6;
   }
 
-  // Education
+  // EDUCATION
   drawSectionHeading("EDUCATION");
   const edus = [
     [
-      "Lovely Professional University  |  Punjab, India",
-      "Since Aug 2023",
+      "Lovely Professional University",
+      "Punjab, India",
       "Bachelor of Technology - Computer Science and Engineering; CGPA: 6.89",
+      "Since Aug 2023",
     ],
     [
-      "St. Paul's Sr. Secondary School  |  Mathura, India",
-      "Apr 2021 - Mar 2022",
+      "St. Paul\u2019s Sr. Secondary School",
+      "Mathura, India",
       "Intermediate; Percentage: 72.80 %",
+      "Apr 2021 \u2013 Mar 2022",
     ],
     [
-      "St. Paul's Sr. Secondary School  |  Mathura, India",
-      "Apr 2019 - Mar 2020",
+      "St. Paul\u2019s Sr. Secondary School",
+      "Mathura, India",
       "Matriculation; Percentage: 79.00 %",
+      "Apr 2019 \u2013 Mar 2020",
     ],
   ];
-  for (const [inst, eDate, sub] of edus) {
-    page.drawText(`- ${inst}`, { x: margin + 4, y, size: 8.6, font: fontBold, color: charcoal });
-    page.drawText(eDate, {
-      x: width - margin - fontRegular.widthOfTextAtSize(eDate, 8.3),
+  for (const [inst, loc, sub, eDate] of edus) {
+    page.drawText("\u2022", {
+      x: margin + 4,
       y,
-      size: 8.3,
-      font: fontRegular,
-      color: muted,
+      size: 9.0,
+      font: fontBold,
+      color: accentBlue,
     });
-    y -= 10.5;
-    page.drawText(`  ${sub}`, { x: margin + 8, y, size: 8.3, font: fontRegular, color: charcoal });
-    y -= 11.5;
+    page.drawText(inst, {
+      x: margin + 14,
+      y,
+      size: 9.2,
+      font: fontBold,
+      color: accentBlue,
+    });
+    drawRightText(loc, y, 8.9, fontRegular, ink);
+    y -= 11.4;
+    page.drawText(sub, {
+      x: margin + 14,
+      y,
+      size: 8.9,
+      font: fontRegular,
+      color: ink,
+    });
+    drawRightText(eDate, y, 8.8, fontRegular, muted);
+    y -= 12.6;
+  }
+
+  if (y < 20) {
+    throw new Error(`Resume content overflowed page bottom (y=${y.toFixed(2)})`);
   }
 
   const outPath = path.join(process.cwd(), "public", "Gagan-Resume.pdf");
   const pdfBytes = await doc.save();
   fs.writeFileSync(outPath, pdfBytes);
-  console.log(`Generated resume PDF at ${outPath} (${pdfBytes.length} bytes)`);
+  console.log(
+    `Generated resume PDF at ${outPath} (${pdfBytes.length} bytes, pages=${doc.getPageCount()}, bottomY=${y.toFixed(1)})`
+  );
 }
 
 generateResumePdf().catch((err) => {
