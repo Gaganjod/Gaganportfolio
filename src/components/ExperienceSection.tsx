@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,6 +8,7 @@ import { Award, Code2, Terminal } from "lucide-react";
 import { ACHIEVEMENTS_SECTION, INTERNSHIP_EXPERIENCE } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import { AlgoShowcaseStage } from "./AlgoShowcaseStage";
+import { VylooShowcaseStage } from "./VylooShowcaseStage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -117,21 +117,10 @@ export function ExperienceSection() {
                 </div>
               </div>
 
-              <div
-                data-cursor="VYLOO"
-                className="exp-clip-frame group relative mt-4 aspect-[4/3] w-full overflow-hidden bg-[#ece8df]"
-              >
-                <Image
-                  src={INTERNSHIP_EXPERIENCE.imageSrc}
-                  alt={INTERNSHIP_EXPERIENCE.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 56vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                <div className="pointer-events-none absolute left-4 top-4 rounded-full border border-[#f5f3ee]/30 bg-[#141413]/82 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f5f3ee] backdrop-blur-sm">
-                  {activeVylooPhase.kicker}
-                </div>
-              </div>
+              <VylooShowcaseStage
+                activeTab={vylooTab}
+                kicker={activeVylooPhase.kicker}
+              />
 
               {/* Interactive Focus Architecture Strip */}
               <div className="mt-4 border border-[#141413]/12 bg-[#ece8df]/70 p-5">

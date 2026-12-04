@@ -16,8 +16,6 @@ export interface ExperienceItem {
   summary: string;
   responsibilities: readonly string[];
   visualDisclaimer: string;
-  imageSrc: string;
-  imageAlt: string;
   theme: "light" | "dark";
   tags: readonly string[];
   focusPhases: readonly {
@@ -169,10 +167,7 @@ export const INTERNSHIP_EXPERIENCE: ExperienceItem = {
     "Delivered assigned tasks within deadlines while maintaining high coding standards and accuracy. Strengthened skills in C++, APIs, version control (Git), and problem-solving.",
   ],
   visualDisclaimer:
-    "Editorial still-life study representing clean-code backend engineering, API precision, and version-controlled delivery at Vyloo Technologies Pvt. Ltd.",
-  imageSrc: "/images/vyloo-engineering-concept.jpg",
-  imageAlt:
-    "Minimalist studio still life of brushed steel gauge blocks, matte charcoal keycaps, braided obsidian cable, and cobalt calibration rod on warm cream limestone",
+    "Interactive backend module profiler & Git commit workflow reflecting real-time development, debugging, and clean-code delivery at Vyloo Technologies Pvt. Ltd.",
   theme: "light",
   tags: ["C++", "JavaScript", "Git", "APIs", "MySQL"],
   focusPhases: [
