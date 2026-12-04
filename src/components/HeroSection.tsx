@@ -87,9 +87,9 @@ export function HeroSection() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
           <div className="lg:col-span-6">
             <h1 className="font-display font-extrabold uppercase tracking-[-0.045em] leading-[0.87] text-[#f5f3ee]">
-              <span className="block overflow-hidden">
+              <span className="block overflow-hidden pb-1 -mb-1">
                 <motion.span
-                  initial={{ y: "105%" }}
+                  initial={{ y: "110%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
                   className="block text-[clamp(3.4rem,7.8vw,7.8rem)]"
@@ -97,15 +97,15 @@ export function HeroSection() {
                   {SITE_METADATA.firstName}
                 </motion.span>
               </span>
-              <span className="block overflow-hidden">
+              <span className="block overflow-hidden pb-3 -mb-3 pr-2">
                 <motion.span
-                  initial={{ y: "105%" }}
+                  initial={{ y: "115%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="mt-1 flex flex-wrap items-baseline gap-x-4 text-[clamp(2.2rem,4.7vw,5rem)]"
+                  className="mt-1 flex flex-wrap items-baseline gap-x-4 text-[clamp(2.2rem,4.7vw,5rem)] leading-[0.98]"
                 >
                   <span>SOFTWARE</span>
-                  <span className="font-serif text-[clamp(1.45rem,2.8vw,2.75rem)] font-normal italic tracking-normal text-[#1f5eff] lowercase">
+                  <span className="inline-block font-serif text-[clamp(1.45rem,2.8vw,2.75rem)] font-normal italic leading-[1.15] tracking-normal text-[#1f5eff] lowercase">
                     — engineer
                   </span>
                 </motion.span>

@@ -55,12 +55,12 @@ export function Preloader() {
           </div>
 
           <div className="my-auto flex flex-col gap-4">
-            <div className="overflow-hidden">
+            <div className="overflow-hidden pb-2 -mb-2">
               <motion.p
-                initial={{ y: "100%" }}
+                initial={{ y: "110%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="font-serif text-3xl italic tracking-tight text-[#f5f3ee]/85 sm:text-5xl"
+                className="font-serif text-3xl italic leading-[1.15] tracking-tight text-[#f5f3ee]/85 sm:text-5xl"
               >
                 Code, systems, and cloud architecture.
               </motion.p>
