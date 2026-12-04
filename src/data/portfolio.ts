@@ -130,9 +130,6 @@ export const ABOUT_CONTENT = {
     "During his Software Engineering Internship at Vyloo Technologies Pvt. Ltd, he worked on real-time development modules, contributed to backend logic and debugging, improved module performance, and strengthened practical proficiency across C++, JavaScript, APIs, Git, and MySQL.",
     "Across builds like the Medical Emergency Portal and full-stack Portfolio architectures, he pairs Next.js 15, React.js, Node.js, TypeScript, and MongoDB with containerized delivery through Docker, Docker Compose, AWS EC2, Terraform, Ansible, Nginx, Nagios, and GitHub Actions CI/CD.",
   ],
-  imageSrc: "/images/about-systems-still-life.jpg",
-  imageAlt:
-    "Editorial architectural still-life sculpture featuring matte obsidian server fins, brushed titanium cubes, and an electric cobalt-blue optical glass prism on travertine",
   imageCaption: "Full-Stack Craft × Cloud Infrastructure",
   coreHighlights: [
     "B.Tech CSE · LPU (CGPA 6.89)",

@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight } from "lucide-react";
 import { ABOUT_CONTENT, SITE_METADATA } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import { MagneticButton } from "./MagneticButton";
+import { AboutSystemsStage } from "./AboutSystemsStage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,7 +15,6 @@ export function AboutSection() {
   const { scrollTo } = useSmoothScroll();
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -47,24 +46,6 @@ export function AboutSection() {
               trigger: frameRef.current,
               start: "top 80%",
               once: true,
-            },
-          }
-        );
-      }
-
-      if (imgRef.current && frameRef.current) {
-        gsap.fromTo(
-          imgRef.current,
-          { scale: 1.12, yPercent: -4 },
-          {
-            scale: 1.02,
-            yPercent: 4,
-            ease: "none",
-            scrollTrigger: {
-              trigger: frameRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
             },
           }
         );
@@ -117,17 +98,9 @@ export function AboutSection() {
               <div
                 ref={frameRef}
                 data-cursor="SYSTEMS"
-                className="relative aspect-[4/3] w-full overflow-hidden bg-[#ece8df]"
+                className="relative w-full overflow-hidden bg-[#ece8df]"
               >
-                <Image
-                  ref={imgRef}
-                  src={ABOUT_CONTENT.imageSrc}
-                  alt={ABOUT_CONTENT.imageAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
+                <AboutSystemsStage />
               </div>
               <figcaption className="mt-4 flex items-center justify-between border-t border-[#141413]/12 pt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#6e6c66]">
                 <span>{ABOUT_CONTENT.imageCaption}</span>
