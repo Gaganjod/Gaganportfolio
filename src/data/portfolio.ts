@@ -107,7 +107,7 @@ export const SITE_METADATA = {
   linkedinDisplay: "linkedin.com/in/gagan",
   github: "https://github.com/Gagan",
   githubDisplay: "github.com/Gagan",
-  resumePath: "/Gagan-Resume.pdf",
+  resumePath: "https://drive.google.com/file/d/1QMtEqelWk_0j44IrmN6EFwzIqJzKWbsK/view?usp=sharing",
   copyrightYear: 2026,
 } as const;
 

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_ITEMS, SITE_METADATA } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import { GitHubIcon } from "./GitHubIcon";
@@ -153,8 +153,10 @@ export function Navbar() {
 
             <MagneticButton
               href={SITE_METADATA.resumePath}
-              download="Gagan-Resume.pdf"
-              cursorLabel="PDF"
+              target="_blank"
+              rel="noopener noreferrer"
+              ariaLabel="View Resume on Google Drive"
+              cursorLabel="RESUME"
               className={`hidden items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-300 sm:inline-flex ${
                 isDarkTheme
                   ? "border-[#f5f3ee]/22 text-[#f5f3ee] hover:border-[#1f5eff] hover:bg-[#1f5eff]"
@@ -162,7 +164,7 @@ export function Navbar() {
               }`}
             >
               <span>Resume</span>
-              <Download className="h-3 w-3" />
+              <ArrowUpRight className="h-3 w-3" />
             </MagneticButton>
 
             <button
@@ -217,11 +219,12 @@ export function Navbar() {
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={SITE_METADATA.resumePath}
-                  download="Gagan-Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#1f5eff] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#f5f3ee]"
                 >
-                  <span>Download Resume</span>
-                  <Download className="h-3.5 w-3.5" />
+                  <span>Resume</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
                 <a
                   href={SITE_METADATA.github}

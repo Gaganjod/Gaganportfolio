@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, FileText } from "lucide-react";
 import { SITE_METADATA } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import { MagneticButton } from "./MagneticButton";
@@ -164,12 +164,15 @@ export function HeroSection() {
         <div className="flex flex-wrap items-center gap-4 sm:gap-6">
           <MagneticButton
             href={SITE_METADATA.resumePath}
-            download="Gagan-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            ariaLabel="View Resume on Google Drive"
             cursorLabel="RESUME"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#f5f3ee]/85 transition-colors hover:text-[#1f5eff]"
           >
-            <Download className="h-3.5 w-3.5 text-[#1f5eff]" />
-            <span>Download resume</span>
+            <FileText className="h-3.5 w-3.5 text-[#1f5eff]" />
+            <span>Resume</span>
+            <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
           </MagneticButton>
 
           <span className="hidden h-3.5 w-[1px] bg-[#f5f3ee]/20 sm:inline-block" />
