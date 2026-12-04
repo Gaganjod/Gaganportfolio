@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Award, Code2, Terminal } from "lucide-react";
 import { ACHIEVEMENTS_SECTION, INTERNSHIP_EXPERIENCE } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScrollProvider";
+import { AlgoShowcaseStage } from "./AlgoShowcaseStage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -326,26 +327,11 @@ export function ExperienceSection() {
                 </div>
               </div>
 
-              <div
-                data-cursor="DSA · C++"
-                className="exp-clip-frame group relative mt-4 aspect-[4/3] w-full overflow-hidden bg-[#0e0e0d]"
-              >
-                <Image
-                  src={ACHIEVEMENTS_SECTION.imageSrc}
-                  alt={ACHIEVEMENTS_SECTION.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 56vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 border border-[#f5f3ee]/16 bg-[#0b0b0a]/82 px-4 py-2.5 backdrop-blur-sm">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#f5f3ee]">
-                    {activeAchPhase.kicker} · {activeAchPhase.headline}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1f5eff]">
-                    200+ SOLVED · 5★ C++
-                  </span>
-                </div>
-              </div>
+              <AlgoShowcaseStage
+                activeTab={achTab}
+                kicker={activeAchPhase.kicker}
+                headline={activeAchPhase.headline}
+              />
 
               <div className="mt-4 border border-[#f5f3ee]/14 bg-[#0e0e0d] p-5">
                 <AnimatePresence mode="wait">

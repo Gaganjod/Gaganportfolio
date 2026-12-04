@@ -210,11 +210,8 @@ export const ACHIEVEMENTS_SECTION = {
   period: "Mar 2026 – Apr 2026",
   summary:
     "Validated algorithmic thinking and C++ fluency across competitive programming platforms, building strong fundamentals in data structures, complexity analysis, and problem-solving.",
-  imageSrc: "/images/dsa-architecture-concept.jpg",
-  imageAlt:
-    "Moody dark-mode architectural sculpture of metallic polyhedral nodes linked by brushed silver rods and a glowing cobalt-blue optical fiber on obsidian stone",
   visualDisclaimer:
-    "Sculptural representation of connected graph nodes, algorithmic complexity, and C++ systems engineering.",
+    "Interactive C++20 graph pathfinding simulator (Dijkstra, BFS, DFS) & 200+ DSA pattern matrix reflecting LeetCode badges and HackerRank 5-Star C++.",
   items: [
     {
       id: "leetcode-hackerrank-badges",
