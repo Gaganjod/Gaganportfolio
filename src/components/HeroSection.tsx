@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
 import { SITE_METADATA } from "@/data/portfolio";
 import { useSmoothScroll } from "./SmoothScrollProvider";
@@ -10,6 +11,8 @@ import { MagneticButton } from "./MagneticButton";
 import { GitHubIcon } from "./GitHubIcon";
 import { LinkedInIcon } from "./LinkedInIcon";
 import { HeroVisual } from "./HeroVisual";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
   const { scrollTo } = useSmoothScroll();
@@ -20,9 +23,10 @@ export function HeroSection() {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion || !containerRef.current || !visualWrapRef.current) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
       gsap.to(visualWrapRef.current, {
-        yPercent: 12,
+        yPercent: 8,
         ease: "none",
         scrollTrigger: {
           trigger: containerRef.current,
@@ -31,9 +35,9 @@ export function HeroSection() {
           scrub: true,
         },
       });
-    }, containerRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -42,7 +46,7 @@ export function HeroSection() {
       data-section-id="home"
       data-nav-target="home"
       ref={containerRef}
-      className="relative min-h-[100svh] overflow-hidden bg-[#0e0e0d] text-[#f5f3ee] flex flex-col justify-between pt-28 pb-10 px-5 sm:px-10 lg:px-14"
+      className="relative min-h-[100svh] overflow-hidden bg-[#0e0e0d] text-[#f5f3ee] flex flex-col justify-between pt-24 pb-8 px-5 sm:px-10 sm:pt-28 sm:pb-10 lg:px-14"
     >
       {/* Subtle architectural hairline coordinate grid */}
       <div
@@ -54,14 +58,6 @@ export function HeroSection() {
           backgroundSize: "96px 96px",
         }}
       />
-
-      {/* Right / Background 3D Sculptural Stage (No portrait photo) */}
-      <div
-        ref={visualWrapRef}
-        className="relative mx-auto mt-3 h-[340px] w-full max-w-[520px] sm:h-[420px] lg:pointer-events-auto lg:absolute lg:right-[2%] lg:top-[10%] lg:mt-0 lg:h-[80%] lg:w-[48%] lg:max-w-none"
-      >
-        <HeroVisual />
-      </div>
 
       {/* Top Editorial Metadata Strip */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px]">
@@ -86,66 +82,75 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Monumental Display Composition */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] py-8 lg:py-12">
-        <div className="max-w-[700px] xl:max-w-[760px]">
-          <h1 className="font-display font-extrabold uppercase tracking-[-0.045em] leading-[0.87] text-[#f5f3ee]">
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "105%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="block text-[clamp(3.6rem,9.6vw,8.8rem)]"
-              >
-                {SITE_METADATA.firstName}
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "105%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-1 flex flex-wrap items-baseline gap-x-5 text-[clamp(2.4rem,6.2vw,5.8rem)]"
-              >
-                <span>SOFTWARE</span>
-                <span className="font-serif text-[clamp(1.6rem,3.4vw,3.1rem)] font-normal italic tracking-normal text-[#1f5eff] lowercase">
-                  — engineer
-                </span>
-              </motion.span>
-            </span>
-          </h1>
+      {/* Monumental Display Composition + Interactive Coding Stage */}
+      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] py-6 lg:py-8">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
+          <div className="lg:col-span-6">
+            <h1 className="font-display font-extrabold uppercase tracking-[-0.045em] leading-[0.87] text-[#f5f3ee]">
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: "105%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  className="block text-[clamp(3.4rem,7.8vw,7.8rem)]"
+                >
+                  {SITE_METADATA.firstName}
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: "105%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="mt-1 flex flex-wrap items-baseline gap-x-4 text-[clamp(2.2rem,4.7vw,5rem)]"
+                >
+                  <span>SOFTWARE</span>
+                  <span className="font-serif text-[clamp(1.45rem,2.8vw,2.75rem)] font-normal italic tracking-normal text-[#1f5eff] lowercase">
+                    — engineer
+                  </span>
+                </motion.span>
+              </span>
+            </h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-7 flex flex-col gap-7 lg:mt-9 lg:max-w-[580px]"
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-7 flex flex-col gap-7 lg:mt-8 lg:max-w-[540px]"
+            >
+              <p className="text-base leading-relaxed text-[#f5f3ee]/82 sm:text-lg">
+                {SITE_METADATA.heroSupporting}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5">
+                <MagneticButton
+                  href="#projects"
+                  onClick={() => scrollTo("#projects")}
+                  cursorLabel="PROJECTS"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#f5f3ee] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#141413] transition-colors duration-300 hover:bg-[#1f5eff] hover:text-[#f5f3ee]"
+                >
+                  <span>Explore my builds</span>
+                  <ArrowDownRight className="h-4 w-4" />
+                </MagneticButton>
+
+                <MagneticButton
+                  href="#about"
+                  onClick={() => scrollTo("#about")}
+                  cursorLabel="PROFILE"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#f5f3ee]/25 px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-[#f5f3ee] transition-colors duration-300 hover:border-[#f5f3ee] hover:bg-[#f5f3ee]/10"
+                >
+                  <span>About me</span>
+                </MagneticButton>
+              </div>
+            </motion.div>
+          </div>
+
+          <div
+            ref={visualWrapRef}
+            className="relative w-full lg:col-span-6 lg:flex lg:items-center lg:justify-end"
           >
-            <p className="text-base leading-relaxed text-[#f5f3ee]/82 sm:text-lg">
-              {SITE_METADATA.heroSupporting}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3.5">
-              <MagneticButton
-                href="#projects"
-                onClick={() => scrollTo("#projects")}
-                cursorLabel="PROJECTS"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#f5f3ee] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#141413] transition-colors duration-300 hover:bg-[#1f5eff] hover:text-[#f5f3ee]"
-              >
-                <span>Explore my builds</span>
-                <ArrowDownRight className="h-4 w-4" />
-              </MagneticButton>
-
-              <MagneticButton
-                href="#about"
-                onClick={() => scrollTo("#about")}
-                cursorLabel="PROFILE"
-                className="inline-flex items-center gap-2 rounded-full border border-[#f5f3ee]/25 px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-[#f5f3ee] transition-colors duration-300 hover:border-[#f5f3ee] hover:bg-[#f5f3ee]/10"
-              >
-                <span>About me</span>
-              </MagneticButton>
-            </div>
-          </motion.div>
+            <HeroVisual />
+          </div>
         </div>
       </div>
 
