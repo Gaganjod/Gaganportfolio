@@ -2,20 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 
-interface HeroTopologyCanvasProps {
-  reducedMotion: boolean;
-  activeIndex: number;
-  pointerNormRef: React.RefObject<{ x: number; y: number; active: boolean }>;
-}
-
-interface TraceRoute {
-  points: readonly [number, number][];
-  label: string;
-  speed: number;
-  offset: number;
-}
-
-const TRACE_ROUTES: readonly TraceRoute[] = [
+const TRACE_ROUTES = [
   {
     points: [
       [0.06, 0.16],
@@ -62,14 +49,9 @@ const TRACE_ROUTES: readonly TraceRoute[] = [
   },
 ];
 
-function samplePolyline(
-  pts: readonly [number, number][],
-  width: number,
-  height: number,
-  progress: number
-): { x: number; y: number } {
-  const scaled = pts.map(([px, py]) => [px * width, py * height] as const);
-  const segLengths: number[] = [];
+function samplePolyline(pts, width, height, progress) {
+  const scaled = pts.map(([px, py]) => [px * width, py * height]);
+  const segLengths = [];
   let total = 0;
 
   for (let i = 0; i < scaled.length - 1; i++) {
@@ -99,8 +81,8 @@ export function HeroTopologyCanvas({
   reducedMotion,
   activeIndex,
   pointerNormRef,
-}: HeroTopologyCanvasProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+}) {
+  const canvasRef = useRef(null);
   const activeIdxRef = useRef(activeIndex);
 
   useEffect(() => {
@@ -130,7 +112,7 @@ export function HeroTopologyCanvas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const drawFrame = (elapsedSec: number) => {
+    const drawFrame = (elapsedSec) => {
       if (width === 0 || height === 0) return;
       ctx.clearRect(0, 0, width, height);
 
@@ -255,7 +237,7 @@ export function HeroTopologyCanvas({
       return () => ro.disconnect();
     }
 
-    const tick = (now: number) => {
+    const tick = (now) => {
       drawFrame((now - startTime) / 1000);
       rafId = requestAnimationFrame(tick);
     };

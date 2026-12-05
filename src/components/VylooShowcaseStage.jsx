@@ -9,26 +9,21 @@ import {
 } from "@/data/vylooShowcase";
 import { usePrefersReducedMotion } from "@/lib/useClientMedia";
 
-interface VylooShowcaseStageProps {
-  activeTab: number;
-  kicker: string;
-}
-
 export function VylooShowcaseStage({
   activeTab,
   kicker,
-}: VylooShowcaseStageProps) {
+}) {
   const reducedMotion = usePrefersReducedMotion();
 
   // Mode 0: Module Pipeline Profiler
-  const [optimized, setOptimized] = useState<boolean>(true);
-  const [selectedStageIdx, setSelectedStageIdx] = useState<number>(1);
-  const [traceStep, setTraceStep] = useState<number>(3);
-  const [traceSeed, setTraceSeed] = useState<number>(0);
+  const [optimized, setOptimized] = useState(true);
+  const [selectedStageIdx, setSelectedStageIdx] = useState(1);
+  const [traceStep, setTraceStep] = useState(3);
+  const [traceSeed, setTraceSeed] = useState(0);
 
   // Mode 1: Git Workflow & Standards Graph
-  const [selectedCommitIdx, setSelectedCommitIdx] = useState<number>(4);
-  const [gitSeed, setGitSeed] = useState<number>(0);
+  const [selectedCommitIdx, setSelectedCommitIdx] = useState(4);
+  const [gitSeed, setGitSeed] = useState(0);
 
   useEffect(() => {
     if (reducedMotion || activeTab !== 0) return;
@@ -58,7 +53,7 @@ export function VylooShowcaseStage({
   const activeCommit =
     VYLOO_GIT_COMMITS[selectedCommitIdx] ?? VYLOO_GIT_COMMITS[0];
 
-  const handleToggleMode = (nextOptimized: boolean) => {
+  const handleToggleMode = (nextOptimized) => {
     setOptimized(nextOptimized);
     setTraceStep(0);
     setTraceSeed((s) => s + 1);

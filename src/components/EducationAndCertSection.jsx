@@ -9,8 +9,8 @@ import { CERTIFICATES_ITEMS, EDUCATION_ITEMS } from "@/data/portfolio";
 gsap.registerPlugin(ScrollTrigger);
 
 export function EducationAndCertSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const timelineLineRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef(null);
+  const timelineLineRef = useRef(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

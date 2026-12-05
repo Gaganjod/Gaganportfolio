@@ -7,11 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ScrollContextValue {
-  scrollTo: (target: string | number | HTMLElement) => void;
-}
-
-const ScrollContext = createContext<ScrollContextValue>({
+const ScrollContext = createContext({
   scrollTo: () => {},
 });
 
@@ -19,8 +15,8 @@ export function useSmoothScroll() {
   return useContext(ScrollContext);
 }
 
-export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
+export function SmoothScrollProvider({ children }) {
+  const lenisRef = useRef(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,7 +34,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
-    const tick = (time: number) => {
+    const tick = (time) => {
       lenis.raf(time * 1000);
     };
 
@@ -52,7 +48,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     };
   }, []);
 
-  const scrollTo = useCallback((target: string | number | HTMLElement) => {
+  const scrollTo = useCallback((target) => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, {
         offset: -24,

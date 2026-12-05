@@ -1,4 +1,3 @@
-import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
@@ -35,7 +34,7 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export const metadata = {
   title:
     "Gagan — Full-Stack Software Engineer | Next.js, Node.js, C++ & Cloud DevOps",
   description:
@@ -73,17 +72,13 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
+export const viewport = {
   themeColor: "#0e0e0d",
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }) {
   return (
     <html
       lang="en"

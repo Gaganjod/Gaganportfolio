@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function ExperienceSection() {
   const { scrollTo } = useSmoothScroll();
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef(null);
   const [vylooTab, setVylooTab] = useState(0);
   const [achTab, setAchTab] = useState(0);
 
@@ -23,7 +23,7 @@ export function ExperienceSection() {
     if (reducedMotion || !containerRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".exp-clip-frame").forEach((frame) => {
+      gsap.utils.toArray(".exp-clip-frame").forEach((frame) => {
         gsap.fromTo(
           frame,
           { clipPath: "inset(10% 0% 0% 0%)", opacity: 0.2 },

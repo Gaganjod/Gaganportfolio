@@ -1,44 +1,4 @@
-export type AlgoId = "dijkstra" | "bfs" | "dfs";
-
-export interface GraphNodeSpec {
-  id: string;
-  label: string;
-  x: number;
-  y: number;
-}
-
-export interface GraphEdgeSpec {
-  from: string;
-  to: string;
-  weight: number;
-}
-
-export interface GraphTraversalResult {
-  algo: AlgoId;
-  startId: string;
-  targetId: string;
-  visitOrder: string[];
-  exploredEdges: Array<[string, string]>;
-  path: string[];
-  totalCost: number;
-  complexity: string;
-  cppPrimitive: string;
-}
-
-export interface DsaPatternTrack {
-  id: string;
-  code: string;
-  title: string;
-  complexity: string;
-  stl: string;
-  focus: string;
-  range: readonly [number, number];
-}
-
-export const ALGO_META: Record<
-  AlgoId,
-  { label: string; complexity: string; cppPrimitive: string }
-> = {
+export const ALGO_META = {
   dijkstra: {
     label: "DIJKSTRA",
     complexity: "O((V + E) log V)",
@@ -56,7 +16,7 @@ export const ALGO_META: Record<
   },
 };
 
-export const ALGO_NODES: readonly GraphNodeSpec[] = [
+export const ALGO_NODES = [
   { id: "N0", label: "00", x: 0.11, y: 0.5 },
   { id: "N1", label: "01", x: 0.25, y: 0.23 },
   { id: "N2", label: "02", x: 0.27, y: 0.54 },
@@ -70,7 +30,7 @@ export const ALGO_NODES: readonly GraphNodeSpec[] = [
   { id: "N10", label: "10", x: 0.88, y: 0.45 },
 ];
 
-export const ALGO_EDGES: readonly GraphEdgeSpec[] = [
+export const ALGO_EDGES = [
   { from: "N0", to: "N1", weight: 3 },
   { from: "N0", to: "N2", weight: 2 },
   { from: "N0", to: "N3", weight: 5 },
@@ -91,8 +51,8 @@ export const ALGO_EDGES: readonly GraphEdgeSpec[] = [
   { from: "N9", to: "N10", weight: 5 },
 ];
 
-function buildAdjacency(): Map<string, Array<{ to: string; weight: number }>> {
-  const adj = new Map<string, Array<{ to: string; weight: number }>>();
+function buildAdjacency() {
+  const adj = new Map();
   for (const node of ALGO_NODES) {
     adj.set(node.id, []);
   }
@@ -103,20 +63,16 @@ function buildAdjacency(): Map<string, Array<{ to: string; weight: number }>> {
   return adj;
 }
 
-function edgeWeightBetween(a: string, b: string): number {
+function edgeWeightBetween(a, b) {
   const match = ALGO_EDGES.find(
     (e) => (e.from === a && e.to === b) || (e.from === b && e.to === a)
   );
   return match?.weight ?? 0;
 }
 
-function reconstructPath(
-  prev: Map<string, string | null>,
-  startId: string,
-  targetId: string
-): string[] {
-  const path: string[] = [];
-  let curr: string | null = targetId;
+function reconstructPath(prev, startId, targetId) {
+  const path = [];
+  let curr = targetId;
   while (curr) {
     path.unshift(curr);
     if (curr === startId) break;
@@ -125,7 +81,7 @@ function reconstructPath(
   return path[0] === startId ? path : [];
 }
 
-function computePathCost(path: readonly string[]): number {
+function computePathCost(path) {
   let cost = 0;
   for (let i = 0; i < path.length - 1; i++) {
     cost += edgeWeightBetween(path[i], path[i + 1]);
@@ -133,26 +89,22 @@ function computePathCost(path: readonly string[]): number {
   return cost;
 }
 
-export function solveGraphTraversal(
-  algo: AlgoId,
-  startId: string,
-  targetId: string
-): GraphTraversalResult {
+export function solveGraphTraversal(algo, startId, targetId) {
   const adj = buildAdjacency();
-  const visitOrder: string[] = [];
-  const exploredEdges: Array<[string, string]> = [];
-  const prev = new Map<string, string | null>([[startId, null]]);
+  const visitOrder = [];
+  const exploredEdges = [];
+  const prev = new Map([[startId, null]]);
 
   if (algo === "dijkstra") {
-    const dist = new Map<string, number>();
-    const settled = new Set<string>();
+    const dist = new Map();
+    const settled = new Set();
     for (const node of ALGO_NODES) {
       dist.set(node.id, Infinity);
     }
     dist.set(startId, 0);
 
     while (settled.size < ALGO_NODES.length) {
-      let bestId: string | null = null;
+      let bestId = null;
       let bestDist = Infinity;
       for (const node of ALGO_NODES) {
         if (settled.has(node.id)) continue;
@@ -179,11 +131,11 @@ export function solveGraphTraversal(
       }
     }
   } else if (algo === "bfs") {
-    const visited = new Set<string>([startId]);
-    const queue: string[] = [startId];
+    const visited = new Set([startId]);
+    const queue = [startId];
 
     while (queue.length > 0) {
-      const curr = queue.shift()!;
+      const curr = queue.shift();
       visitOrder.push(curr);
       if (curr === targetId) break;
 
@@ -196,13 +148,11 @@ export function solveGraphTraversal(
       }
     }
   } else {
-    const visited = new Set<string>();
-    const stack: Array<{ id: string; parent: string | null }> = [
-      { id: startId, parent: null },
-    ];
+    const visited = new Set();
+    const stack = [{ id: startId, parent: null }];
 
     while (stack.length > 0) {
-      const { id, parent } = stack.pop()!;
+      const { id, parent } = stack.pop();
       if (visited.has(id)) continue;
       visited.add(id);
       if (parent) {
@@ -237,7 +187,7 @@ export function solveGraphTraversal(
   };
 }
 
-export const DSA_PATTERN_TRACKS: readonly DsaPatternTrack[] = [
+export const DSA_PATTERN_TRACKS = [
   {
     id: "arrays-pointers",
     code: "01",
@@ -292,4 +242,4 @@ export const DSA_PATTERN_TRACKS: readonly DsaPatternTrack[] = [
     focus: "Top-K streaming selection, interval scheduling, and next-greater-element pipelines.",
     range: [174, 199],
   },
-] as const;
+];

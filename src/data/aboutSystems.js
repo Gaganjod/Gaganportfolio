@@ -1,24 +1,4 @@
-export interface InfraTierSpec {
-  id: string;
-  index: string;
-  title: string;
-  subtitle: string;
-  stack: readonly string[];
-  role: string;
-  boundary: string;
-  surface: "obsidian" | "titanium" | "ivory" | "cobalt";
-}
-
-export interface CicdStageSpec {
-  id: string;
-  step: string;
-  label: string;
-  tool: string;
-  action: string;
-  detail: string;
-}
-
-export const INFRA_TIERS: readonly InfraTierSpec[] = [
+export const INFRA_TIERS = [
   {
     id: "edge",
     index: "L1",
@@ -59,9 +39,9 @@ export const INFRA_TIERS: readonly InfraTierSpec[] = [
     boundary: "CONTAINERS → HEALTH PROBES",
     surface: "cobalt",
   },
-] as const;
+];
 
-export const CICD_STAGES: readonly CicdStageSpec[] = [
+export const CICD_STAGES = [
   {
     id: "source",
     step: "01",
@@ -78,7 +58,7 @@ export const CICD_STAGES: readonly CicdStageSpec[] = [
     tool: "GitHub Actions",
     action: "Type-check, lint & production bundle verification",
     detail:
-      "Automated GitHub Actions workflow validates Next.js 15, TypeScript, and service dependencies.",
+      "Automated GitHub Actions workflow validates Next.js 15, JavaScript, and service dependencies.",
   },
   {
     id: "container",
@@ -107,4 +87,4 @@ export const CICD_STAGES: readonly CicdStageSpec[] = [
     detail:
       "Nagios monitors AWS EC2 host health, Nginx reverse proxy availability, and container endpoints.",
   },
-] as const;
+];

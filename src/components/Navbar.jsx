@@ -19,17 +19,17 @@ const DARK_SECTION_IDS = new Set([
 
 export function Navbar() {
   const { scrollTo } = useSmoothScroll();
-  const [activeId, setActiveId] = useState<string>("home");
-  const [isDarkTheme, setIsDarkTheme] = useState<boolean>(true);
-  const [scrolled, setScrolled] = useState<boolean>(false);
-  const [mobileOpen, setMobileOpen] = useState<boolean>(false);
+  const [activeId, setActiveId] = useState("home");
+  const [isDarkTheme, setIsDarkTheme] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
 
       const probeY = 72;
-      const sections = document.querySelectorAll<HTMLElement>("[data-section-id]");
+      const sections = document.querySelectorAll("[data-section-id]");
       for (const sec of sections) {
         const rect = sec.getBoundingClientRect();
         if (rect.top <= probeY && rect.bottom >= probeY) {
@@ -48,14 +48,14 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
+    const onKeyDown = (e) => {
       if (e.key === "Escape") setMobileOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const handleNavClick = (href: string) => {
+  const handleNavClick = (href) => {
     setMobileOpen(false);
     scrollTo(href);
   };

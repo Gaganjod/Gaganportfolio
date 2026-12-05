@@ -1,92 +1,3 @@
-export interface NavItem {
-  id: string;
-  label: string;
-  href: string;
-  index: string;
-}
-
-export interface ExperienceItem {
-  id: string;
-  index: string;
-  company: string;
-  shortLabel: string;
-  role: string;
-  location: string;
-  period: string;
-  summary: string;
-  responsibilities: readonly string[];
-  visualDisclaimer: string;
-  theme: "light" | "dark";
-  tags: readonly string[];
-  focusPhases: readonly {
-    tabId: string;
-    tabLabel: string;
-    kicker: string;
-    headline: string;
-    steps: readonly { label: string; value: string }[];
-  }[];
-}
-
-export interface AchievementHighlight {
-  id: string;
-  index: string;
-  title: string;
-  period: string;
-  platform: string;
-  description: string;
-  tags: readonly string[];
-}
-
-export interface SkillGroupItem {
-  id: string;
-  index: string;
-  title: string;
-  badge: string;
-  statement: string;
-  skills: readonly { name: string; note?: string }[];
-  blueprint: {
-    inputs: readonly string[];
-    methodology: readonly string[];
-    output: string;
-  };
-}
-
-export interface EngineeringProjectItem {
-  id: string;
-  index: string;
-  title: string;
-  period: string;
-  status: string;
-  overview: string;
-  architectureFocus: string;
-  problemStatement: string;
-  highlights: readonly string[];
-  toolsUsed: readonly string[];
-  systemModules: readonly string[];
-  deliverables: readonly string[];
-}
-
-export interface EducationItem {
-  id: string;
-  index: string;
-  institution: string;
-  degree: string;
-  location: string;
-  period: string;
-  highlight: string;
-  status: string;
-}
-
-export interface CertificateItem {
-  id: string;
-  index: string;
-  title: string;
-  issuer: string;
-  date: string;
-  focus: string;
-  status: string;
-}
-
 export const SITE_METADATA = {
   name: "Gagan",
   firstName: "GAGAN",
@@ -107,11 +18,12 @@ export const SITE_METADATA = {
   linkedinDisplay: "linkedin.com/in/gagan",
   github: "https://github.com/Gagan",
   githubDisplay: "github.com/Gagan",
-  resumePath: "https://drive.google.com/file/d/1QMtEqelWk_0j44IrmN6EFwzIqJzKWbsK/view?usp=sharing",
+  resumePath:
+    "https://drive.google.com/file/d/1QMtEqelWk_0j44IrmN6EFwzIqJzKWbsK/view?usp=sharing",
   copyrightYear: 2026,
-} as const;
+};
 
-export const NAV_ITEMS: readonly NavItem[] = [
+export const NAV_ITEMS = [
   { id: "home", label: "Home", href: "#home", index: "00" },
   { id: "about", label: "About", href: "#about", index: "01" },
   { id: "experience", label: "Internship", href: "#experience", index: "02" },
@@ -145,9 +57,9 @@ export const ABOUT_CONTENT = {
     "Project Management",
     "Adaptability",
   ],
-} as const;
+};
 
-export const INTERNSHIP_EXPERIENCE: ExperienceItem = {
+export const INTERNSHIP_EXPERIENCE = {
   id: "vyloo-technologies",
   index: "01",
   company: "VYLOO TECHNOLOGIES PVT. LTD",
@@ -225,7 +137,7 @@ export const ACHIEVEMENTS_SECTION = {
         "Mastered core DSA concepts by solving 200+ problems across LeetCode, Hacker Rank.",
       tags: ["200+ Problems", "Data Structures", "Algorithms"],
     },
-  ] satisfies readonly AchievementHighlight[],
+  ],
   focusPhases: [
     {
       tabId: "cpp-badges",
@@ -250,9 +162,9 @@ export const ACHIEVEMENTS_SECTION = {
       ],
     },
   ],
-} as const;
+};
 
-export const SKILL_GROUPS: readonly SkillGroupItem[] = [
+export const SKILL_GROUPS = [
   {
     id: "languages",
     index: "01",
@@ -296,7 +208,7 @@ export const SKILL_GROUPS: readonly SkillGroupItem[] = [
     blueprint: {
       inputs: ["Component Architecture", "State Flows", "Responsive Breakpoints"],
       methodology: [
-        "SSR & App Router builds with Next.js 15 & TypeScript",
+        "SSR & App Router builds with Next.js 15 & JavaScript",
         "Reusable React components with Redux state management",
         "Interactive UI & Three.js WebGL motion composition",
       ],
@@ -383,7 +295,7 @@ export const SKILL_GROUPS: readonly SkillGroupItem[] = [
   },
 ];
 
-export const ENGINEERING_PROJECTS: readonly EngineeringProjectItem[] = [
+export const ENGINEERING_PROJECTS = [
   {
     id: "medical-emergency-portal",
     index: "01",
@@ -471,7 +383,7 @@ export const ENGINEERING_PROJECTS: readonly EngineeringProjectItem[] = [
   },
 ];
 
-export const EDUCATION_ITEMS: readonly EducationItem[] = [
+export const EDUCATION_ITEMS = [
   {
     id: "lpu-btech",
     index: "01",
@@ -504,7 +416,7 @@ export const EDUCATION_ITEMS: readonly EducationItem[] = [
   },
 ];
 
-export const CERTIFICATES_ITEMS: readonly CertificateItem[] = [
+export const CERTIFICATES_ITEMS = [
   {
     id: "oracle-data-platform",
     index: "01",
@@ -549,7 +461,7 @@ export const MARQUEE_ROW_ONE = [
   "DOCKER & AWS EC2",
   "TERRAFORM & CI/CD",
   "C++ & DSA",
-] as const;
+];
 
 export const MARQUEE_ROW_TWO = [
   "B.TECH CSE · LPU",
@@ -557,4 +469,4 @@ export const MARQUEE_ROW_TWO = [
   "GEOSPATIAL REST APIS",
   "5★ C++ HACKERRANK",
   "CLEAN ARCHITECTURE",
-] as const;
+];

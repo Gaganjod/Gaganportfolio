@@ -7,34 +7,27 @@ import {
   ALGO_META,
   DSA_PATTERN_TRACKS,
   solveGraphTraversal,
-  type AlgoId,
 } from "@/data/algoShowcase";
 import { usePrefersReducedMotion } from "@/lib/useClientMedia";
 import { AlgoGraphCanvas } from "./AlgoGraphCanvas";
 
-interface AlgoShowcaseStageProps {
-  activeTab: number;
-  kicker: string;
-  headline: string;
-}
-
-const ALGO_IDS: readonly AlgoId[] = ["dijkstra", "bfs", "dfs"];
+const ALGO_IDS = ["dijkstra", "bfs", "dfs"];
 const TOTAL_CELLS = Array.from({ length: 200 }, (_, i) => i);
 
 export function AlgoShowcaseStage({
   activeTab,
   kicker,
   headline,
-}: AlgoShowcaseStageProps) {
+}) {
   const reducedMotion = usePrefersReducedMotion();
 
   // Mode 0: Interactive Shortest-Path Visualizer
-  const [algo, setAlgo] = useState<AlgoId>("dijkstra");
-  const [targetId, setTargetId] = useState<string>("N10");
-  const [replayKey, setReplayKey] = useState<number>(0);
+  const [algo, setAlgo] = useState("dijkstra");
+  const [targetId, setTargetId] = useState("N10");
+  const [replayKey, setReplayKey] = useState(0);
 
   // Mode 1: Interactive 200+ DSA Pattern Matrix
-  const [selectedPatternIdx, setSelectedPatternIdx] = useState<number>(1);
+  const [selectedPatternIdx, setSelectedPatternIdx] = useState(1);
 
   const traversal = useMemo(
     () => solveGraphTraversal(algo, "N0", targetId),
@@ -43,12 +36,12 @@ export function AlgoShowcaseStage({
 
   const activePattern = DSA_PATTERN_TRACKS[selectedPatternIdx] ?? DSA_PATTERN_TRACKS[0];
 
-  const handleSelectAlgo = (nextAlgo: AlgoId) => {
+  const handleSelectAlgo = (nextAlgo) => {
     setAlgo(nextAlgo);
     setReplayKey((k) => k + 1);
   };
 
-  const handleSelectTarget = (nodeId: string) => {
+  const handleSelectTarget = (nodeId) => {
     setTargetId(nodeId);
     setReplayKey((k) => k + 1);
   };

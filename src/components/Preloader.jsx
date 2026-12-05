@@ -15,9 +15,9 @@ export function Preloader() {
     const start = performance.now();
     const duration = 740;
     let rafId = 0;
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    let timeoutId;
 
-    const frame = (now: number) => {
+    const frame = (now) => {
       const elapsed = now - start;
       const pct = Math.min(100, Math.round((elapsed / duration) * 100));
       setProgress(pct);

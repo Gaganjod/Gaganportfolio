@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { z } from "zod";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -23,11 +23,11 @@ const contactSchema = z.object({
   website: z.string().max(200).optional(),
 });
 
-const rateMap = new Map<string, number[]>();
+const rateMap = new Map();
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX = 5;
 
-function isRateLimited(clientKey: string): boolean {
+function isRateLimited(clientKey) {
   const now = Date.now();
   const recent = (rateMap.get(clientKey) ?? []).filter((ts) => now - ts < RATE_WINDOW_MS);
   if (recent.length >= RATE_MAX) {
@@ -39,7 +39,7 @@ function isRateLimited(clientKey: string): boolean {
   return false;
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(req) {
   try {
     const clientIp =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local-client";

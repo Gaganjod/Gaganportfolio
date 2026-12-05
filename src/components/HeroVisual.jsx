@@ -10,15 +10,11 @@ import {
   useTransform,
 } from "framer-motion";
 import { Play, Terminal } from "lucide-react";
-import {
-  ENGINEERING_MODULES,
-  type EngineeringModule,
-  type TokenKind,
-} from "@/data/heroWorkbench";
+import { ENGINEERING_MODULES } from "@/data/heroWorkbench";
 import { useIsFinePointer, usePrefersReducedMotion } from "@/lib/useClientMedia";
 import { HeroTopologyCanvas } from "./HeroTopologyCanvas";
 
-const TOKEN_COLOR_MAP: Record<TokenKind, string> = {
+const TOKEN_COLOR_MAP = {
   keyword: "text-[#6897ff]",
   type: "text-[#f5f3ee] font-medium",
   fn: "text-[#cfe0ff]",
@@ -34,12 +30,12 @@ export function HeroVisual() {
   const finePointer = useIsFinePointer();
   const enableTilt = finePointer && !reducedMotion;
 
-  const [activeId, setActiveId] = useState<EngineeringModule["id"]>("cpp");
-  const [hoveredLine, setHoveredLine] = useState<number | null>(null);
+  const [activeId, setActiveId] = useState("cpp");
+  const [hoveredLine, setHoveredLine] = useState(null);
   const [runSeed, setRunSeed] = useState(0);
   const [visibleLogs, setVisibleLogs] = useState(1);
 
-  const stageRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef(null);
   const pointerNormRef = useRef({ x: 0.52, y: 0.48, active: false });
 
   const mouseX = useMotionValue(0.5);
@@ -73,7 +69,7 @@ export function HeroVisual() {
 
   const displayedLogCount = reducedMotion ? activeModule.logs.length : visibleLogs;
 
-  const handleSelectModule = (id: EngineeringModule["id"]) => {
+  const handleSelectModule = (id) => {
     setActiveId(id);
     setHoveredLine(null);
     setVisibleLogs(1);
@@ -85,7 +81,7 @@ export function HeroVisual() {
     setRunSeed((n) => n + 1);
   };
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e) => {
     if (!enableTilt || !stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;

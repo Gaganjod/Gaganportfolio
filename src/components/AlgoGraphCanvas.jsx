@@ -1,20 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import {
-  ALGO_EDGES,
-  ALGO_NODES,
-  type GraphTraversalResult,
-} from "@/data/algoShowcase";
+import { ALGO_EDGES, ALGO_NODES } from "@/data/algoShowcase";
 
-interface AlgoGraphCanvasProps {
-  result: GraphTraversalResult;
-  replayKey: number;
-  reducedMotion: boolean;
-  onSelectTarget: (nodeId: string) => void;
-}
-
-function edgeKey(a: string, b: string): string {
+function edgeKey(a, b) {
   return a < b ? `${a}-${b}` : `${b}-${a}`;
 }
 
@@ -23,9 +12,9 @@ export function AlgoGraphCanvas({
   replayKey,
   reducedMotion,
   onSelectTarget,
-}: AlgoGraphCanvasProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const hoveredNodeRef = useRef<string | null>(null);
+}) {
+  const canvasRef = useRef(null);
+  const hoveredNodeRef = useRef(null);
   const resultRef = useRef(result);
   const animStartRef = useRef(0);
 
@@ -56,7 +45,7 @@ export function AlgoGraphCanvas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const draw = (now: number) => {
+    const draw = (now) => {
       if (width === 0 || height === 0) return;
       ctx.clearRect(0, 0, width, height);
 
@@ -81,7 +70,7 @@ export function AlgoGraphCanvas({
       }
 
       // Compute node pixel positions
-      const nodePos = new Map<string, { x: number; y: number }>();
+      const nodePos = new Map();
       for (const n of ALGO_NODES) {
         nodePos.set(n.id, { x: n.x * width, y: n.y * height });
       }
@@ -108,7 +97,7 @@ export function AlgoGraphCanvas({
         ? 1
         : Math.min(1, Math.max(0, (elapsedSec - visitDuration) / 0.45));
 
-      const pathEdgeSet = new Set<string>();
+      const pathEdgeSet = new Set();
       for (let i = 0; i < res.path.length - 1; i++) {
         pathEdgeSet.add(edgeKey(res.path[i], res.path[i + 1]));
       }
@@ -305,7 +294,7 @@ export function AlgoGraphCanvas({
       return () => ro.disconnect();
     }
 
-    const tick = (now: number) => {
+    const tick = (now) => {
       draw(now);
       rafId = requestAnimationFrame(tick);
     };
@@ -317,7 +306,7 @@ export function AlgoGraphCanvas({
     };
   }, [reducedMotion]);
 
-  const findHitNode = (e: React.PointerEvent<HTMLCanvasElement> | React.MouseEvent<HTMLCanvasElement>) => {
+  const findHitNode = (e) => {
     const canvas = canvasRef.current;
     if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
@@ -336,7 +325,7 @@ export function AlgoGraphCanvas({
     return null;
   };
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+  const handlePointerMove = (e) => {
     const hit = findHitNode(e);
     hoveredNodeRef.current = hit?.id ?? null;
     if (canvasRef.current) {
@@ -349,7 +338,7 @@ export function AlgoGraphCanvas({
     hoveredNodeRef.current = null;
   };
 
-  const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const handleClick = (e) => {
     const hit = findHitNode(e);
     if (hit && hit.id !== result.startId) {
       onSelectTarget(hit.id);

@@ -17,22 +17,22 @@ const SURFACE_CLASSES = {
   titanium: "border-[#141413]/20 bg-[#dcd7cc] text-[#141413]",
   obsidian: "border-[#141413] bg-[#141413] text-[#f5f3ee]",
   cobalt: "border-[#1f5eff] bg-[#141413] text-[#f5f3ee]",
-} as const;
+};
 
 export function AboutSystemsStage() {
   const reducedMotion = usePrefersReducedMotion();
   const finePointer = useIsFinePointer();
   const enableParallax = finePointer && !reducedMotion;
 
-  const [mode, setMode] = useState<"topo" | "cicd">("topo");
-  const [activeTierIdx, setActiveTierIdx] = useState<number>(3);
-  const [pulseTier, setPulseTier] = useState<number>(3);
-  const [pulseSeed, setPulseSeed] = useState<number>(0);
+  const [mode, setMode] = useState("topo");
+  const [activeTierIdx, setActiveTierIdx] = useState(3);
+  const [pulseTier, setPulseTier] = useState(3);
+  const [pulseSeed, setPulseSeed] = useState(0);
 
-  const [activeCicdIdx, setActiveCicdIdx] = useState<number>(4);
-  const [cicdSeed, setCicdSeed] = useState<number>(0);
+  const [activeCicdIdx, setActiveCicdIdx] = useState(4);
+  const [cicdSeed, setCicdSeed] = useState(0);
 
-  const stageRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef(null);
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
   const smoothX = useSpring(mouseX, { stiffness: 150, damping: 24 });
@@ -66,7 +66,7 @@ export function AboutSystemsStage() {
   const activeTier = INFRA_TIERS[activeTierIdx] ?? INFRA_TIERS[0];
   const activeCicd = CICD_STAGES[activeCicdIdx] ?? CICD_STAGES[0];
 
-  const handleModeSwitch = (nextMode: "topo" | "cicd") => {
+  const handleModeSwitch = (nextMode) => {
     setMode(nextMode);
     if (nextMode === "topo") {
       setPulseTier(0);
@@ -87,7 +87,7 @@ export function AboutSystemsStage() {
     setCicdSeed((s) => s + 1);
   };
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e) => {
     if (!enableParallax || !stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;

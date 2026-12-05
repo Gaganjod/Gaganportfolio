@@ -8,9 +8,9 @@ export function CustomCursor() {
   const reducedMotion = usePrefersReducedMotion();
   const enabled = finePointer && !reducedMotion;
 
-  const ringRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
-  const [label, setLabel] = useState<string>("");
+  const ringRef = useRef(null);
+  const dotRef = useRef(null);
+  const [label, setLabel] = useState("");
   const [active, setActive] = useState(false);
 
   useEffect(() => {
@@ -22,16 +22,14 @@ export function CustomCursor() {
     let ringY = -100;
     let rafId = 0;
 
-    const onMouseMove = (e: MouseEvent) => {
+    const onMouseMove = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
       }
 
-      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
-        "[data-cursor], a, button"
-      );
+      const target = e.target?.closest?.("[data-cursor], a, button");
       if (target) {
         setActive(true);
         setLabel(target.dataset.cursor ?? "");

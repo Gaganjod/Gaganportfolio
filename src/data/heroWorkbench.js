@@ -1,49 +1,6 @@
-export type TokenKind =
-  | "keyword"
-  | "type"
-  | "fn"
-  | "string"
-  | "number"
-  | "comment"
-  | "operator"
-  | "plain";
+const t = (text, kind = "plain") => ({ text, kind });
 
-export interface CodeToken {
-  text: string;
-  kind: TokenKind;
-}
-
-export type CodeLine = readonly CodeToken[];
-
-export interface ExecutionLogLine {
-  badge: string;
-  text: string;
-  accent?: boolean;
-}
-
-export interface WorkbenchMetric {
-  label: string;
-  value: string;
-  meta: string;
-}
-
-export interface EngineeringModule {
-  id: "cpp" | "fullstack" | "devops";
-  index: string;
-  tabLabel: string;
-  filePath: string;
-  languageBadge: string;
-  runtimeChip: string;
-  command: string;
-  activeLine: number;
-  lines: readonly CodeLine[];
-  logs: readonly ExecutionLogLine[];
-  metrics: readonly [WorkbenchMetric, WorkbenchMetric];
-}
-
-const t = (text: string, kind: TokenKind = "plain"): CodeToken => ({ text, kind });
-
-export const ENGINEERING_MODULES: readonly EngineeringModule[] = [
+export const ENGINEERING_MODULES = [
   {
     id: "cpp",
     index: "01",
@@ -82,14 +39,14 @@ export const ENGINEERING_MODULES: readonly EngineeringModule[] = [
     id: "fullstack",
     index: "02",
     tabLabel: "FULL-STACK",
-    filePath: "app/api/dispatch/route.ts",
-    languageBadge: "NEXT 15 · TS",
+    filePath: "app/api/dispatch/route.js",
+    languageBadge: "NEXT 15 · NODE",
     runtimeChip: "GEOSPATIAL API · 5 KM RADIUS",
     command: "curl -X POST /api/dispatch -H 'Authorization: Bearer'",
     activeLine: 10,
     lines: [
       [t("// Medical Emergency Portal · Next.js 15 Route", "comment")],
-      [t("export async function", "keyword"), t(" ", "plain"), t("POST", "fn"), t("(req: ", "plain"), t("Request", "type"), t(") {", "operator")],
+      [t("export async function", "keyword"), t(" ", "plain"), t("POST", "fn"), t("(req) {", "operator")],
       [t("  const", "keyword"), t(" { coords, userId } = ", "plain"), t("await", "keyword"), t(" verifyJWT", "fn"), t("(req);", "operator")],
       [t("  const", "keyword"), t(" hospitals = ", "plain"), t("await", "keyword"), t(" places.nearby", "fn"), t("({", "operator")],
       [t("    location: coords,", "plain")],
@@ -144,4 +101,4 @@ export const ENGINEERING_MODULES: readonly EngineeringModule[] = [
       { label: "AUTOMATION", value: "99.98% UP", meta: "TERRAFORM · NAGIOS" },
     ],
   },
-] as const;
+];

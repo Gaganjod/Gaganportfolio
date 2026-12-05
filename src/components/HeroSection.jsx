@@ -16,8 +16,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
   const { scrollTo } = useSmoothScroll();
-  const containerRef = useRef<HTMLElement>(null);
-  const visualWrapRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef(null);
+  const visualWrapRef = useRef(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

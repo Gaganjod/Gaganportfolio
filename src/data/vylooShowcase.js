@@ -1,32 +1,4 @@
-export interface PipelineStage {
-  id: string;
-  index: string;
-  name: string;
-  stack: string;
-  beforeStatus: string;
-  afterStatus: string;
-  beforeSummary: string;
-  afterSummary: string;
-  beforeLoad: number;
-  afterLoad: number;
-  detailLabel: string;
-}
-
-export interface GitWorkflowCommit {
-  id: string;
-  hash: string;
-  branch: string;
-  type: "feat" | "fix" | "perf" | "review" | "release";
-  title: string;
-  standardGate: string;
-  summary: string;
-  stackTags: readonly string[];
-  cx: number;
-  cy: number;
-  lane: "main" | "feat" | "fix";
-}
-
-export const VYLOO_PIPELINE_STAGES: readonly PipelineStage[] = [
+export const VYLOO_PIPELINE_STAGES = [
   {
     id: "ingest",
     index: "01",
@@ -87,9 +59,9 @@ export const VYLOO_PIPELINE_STAGES: readonly PipelineStage[] = [
     afterLoad: 30,
     detailLabel: "Relational Query Optimization",
   },
-] as const;
+];
 
-export const VYLOO_GIT_COMMITS: readonly GitWorkflowCommit[] = [
+export const VYLOO_GIT_COMMITS = [
   {
     id: "c1",
     hash: "a4f91c2",
@@ -160,4 +132,4 @@ export const VYLOO_GIT_COMMITS: readonly GitWorkflowCommit[] = [
     cy: 104,
     lane: "main",
   },
-] as const;
+];

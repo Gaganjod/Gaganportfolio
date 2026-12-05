@@ -7,24 +7,18 @@ import { GitHubIcon } from "./GitHubIcon";
 import { LinkedInIcon } from "./LinkedInIcon";
 import { MagneticButton } from "./MagneticButton";
 
-interface FormErrors {
-  name?: string;
-  email?: string;
-  message?: string;
-}
-
 export function ContactSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle");
   const [serverError, setServerError] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const validateClient = (): FormErrors => {
-    const next: FormErrors = {};
+  const validateClient = () => {
+    const next = {};
     if (name.trim().length < 2) {
       next.name = "Please enter your name (at least 2 characters).";
     }
@@ -37,7 +31,7 @@ export function ContactSection() {
     return next;
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setServerError("");
 

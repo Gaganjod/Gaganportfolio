@@ -1,6 +1,6 @@
 import React from "react";
 
-export function GitHubIcon({ className = "h-4 w-4" }: { className?: string }) {
+export function GitHubIcon({ className = "h-4 w-4" }) {
   return (
     <svg
       viewBox="0 0 24 24"

@@ -2,21 +2,6 @@
 
 import React, { useRef, useState } from "react";
 
-interface MagneticButtonProps {
-  children: React.ReactNode;
-  className?: string;
-  strength?: number;
-  onClick?: () => void;
-  href?: string;
-  download?: string;
-  target?: string;
-  rel?: string;
-  type?: "button" | "submit" | "reset";
-  disabled?: boolean;
-  cursorLabel?: string;
-  ariaLabel?: string;
-}
-
 export function MagneticButton({
   children,
   className = "",
@@ -30,11 +15,11 @@ export function MagneticButton({
   disabled = false,
   cursorLabel,
   ariaLabel,
-}: MagneticButtonProps) {
-  const ref = useRef<HTMLDivElement>(null);
+}) {
+  const ref = useRef(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = (e) => {
     if (disabled) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const node = ref.current;
@@ -49,7 +34,7 @@ export function MagneticButton({
     setOffset({ x: 0, y: 0 });
   };
 
-  const style: React.CSSProperties = {
+  const style = {
     transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
     transition: offset.x === 0 && offset.y === 0
       ? "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)"

@@ -13,8 +13,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function AboutSection() {
   const { scrollTo } = useSmoothScroll();
-  const sectionRef = useRef<HTMLElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef(null);
+  const frameRef = useRef(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
