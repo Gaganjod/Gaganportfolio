@@ -19,7 +19,7 @@ export const SITE_METADATA = {
   github: "https://github.com/Gagan",
   githubDisplay: "github.com/Gagan",
   resumePath:
-    "https://drive.google.com/file/d/1QMtEqelWk_0j44IrmN6EFwzIqJzKWbsK/view?usp=sharing",
+    "https://drive.google.com/file/d/1hNnhcw-ubhLMU5DVr8Erl54P6nS9_VxK/view?usp=sharing",
   copyrightYear: 2026,
 };
 
